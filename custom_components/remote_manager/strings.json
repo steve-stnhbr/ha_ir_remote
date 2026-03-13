@@ -1,0 +1,138 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Remote Manager",
+        "data": {
+          "backing_remote": "Backing Remote Entity",
+          "entry_name": "Name for this IR Blaster"
+        }
+      },
+      "add_virtual_remote": {
+        "title": "Create Virtual Remote",
+        "data": {
+          "vr_name": "Virtual Remote Name"
+        }
+      },
+      "add_command": {
+        "title": "Add Button",
+        "data": {
+          "cmd_name": "Button Name",
+          "cmd_mode": "Input Mode",
+          "num_repeats": "Repeat Count",
+          "delay_secs": "Delay Between Repeats (s)",
+          "raw_code": "IR Code String"
+        }
+      },
+      "learn_command": {
+        "title": "Learning IR Signal",
+        "description": "Point your remote at the receiver and press the button. Waiting up to 30 seconds..."
+      },
+      "learn_failed": {
+        "title": "Learning Failed",
+        "data": {
+          "action": "What would you like to do?"
+        }
+      },
+      "more_commands": {
+        "title": "Add Another Button?",
+        "data": {
+          "add_another": "Add another button to this virtual remote"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Remote Manager Options"
+      },
+      "add_virtual_remote": {
+        "title": "Create Virtual Remote",
+        "data": {
+          "vr_name": "Virtual Remote Name"
+        }
+      },
+      "select_virtual_remote": {
+        "title": "Select Virtual Remote",
+        "data": {
+          "virtual_remote": "Virtual Remote"
+        }
+      },
+      "manage_virtual_remote": {
+        "title": "Manage Virtual Remote"
+      },
+      "add_command": {
+        "title": "Add Button",
+        "data": {
+          "cmd_name": "Button Name",
+          "cmd_mode": "Input Mode",
+          "num_repeats": "Repeat Count",
+          "delay_secs": "Delay Between Repeats (s)",
+          "raw_code": "IR Code String"
+        }
+      },
+      "learn_command": {
+        "title": "Learning IR Signal",
+        "description": "Point your remote at the receiver and press the button. Waiting up to 30 seconds..."
+      },
+      "learn_failed": {
+        "title": "Learning Failed",
+        "data": {
+          "action": "What would you like to do?"
+        }
+      },
+      "more_commands": {
+        "title": "Add Another Button?",
+        "data": {
+          "add_another": "Add another button to this virtual remote"
+        }
+      },
+      "select_command": {
+        "title": "Select Button",
+        "data": {
+          "command": "Button"
+        }
+      },
+      "manage_command": {
+        "title": "Manage Button"
+      },
+      "rename_command": {
+        "title": "Rename Button",
+        "data": {
+          "cmd_name": "Button Name"
+        }
+      },
+      "edit_command_params": {
+        "title": "Edit Button Parameters",
+        "data": {
+          "num_repeats": "Repeat Count",
+          "delay_secs": "Delay Between Repeats (s)"
+        }
+      },
+      "delete_command": {
+        "title": "Delete Button",
+        "data": {
+          "confirm": "Confirm button deletion"
+        }
+      },
+      "delete_virtual_remote": {
+        "title": "Delete Virtual Remote",
+        "data": {
+          "confirm": "Confirm virtual remote deletion"
+        }
+      }
+    },
+    "menu_options": {
+      "add_virtual_remote": "Add virtual remote",
+      "manage_virtual_remote": "Manage virtual remote",
+      "add_command": "Add button",
+      "manage_command": "Manage button",
+      "delete_virtual_remote": "Delete virtual remote",
+      "relearn_command": "Re-learn button",
+      "rename_command": "Rename button",
+      "edit_command_params": "Edit button parameters",
+      "delete_command": "Delete button"
+    }
+  }
+}
