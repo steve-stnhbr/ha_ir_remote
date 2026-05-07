@@ -47,6 +47,12 @@
       "init": {
         "title": "Remote Manager Options"
       },
+      "change_backing_remote": {
+        "title": "Change Backing IR Remote",
+        "data": {
+          "backing_remote": "Backing Remote Entity"
+        }
+      },
       "add_virtual_remote": {
         "title": "Create Virtual Remote",
         "data": {
@@ -124,6 +130,7 @@
       }
     },
     "menu_options": {
+      "change_backing_remote": "Change backing IR remote",
       "add_virtual_remote": "Add virtual remote",
       "manage_virtual_remote": "Manage virtual remote",
       "add_command": "Add button",

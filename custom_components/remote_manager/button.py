@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers import entity_registry as er
 
 from .const import (
     CMD_MODE_LEARNED,
@@ -45,7 +46,7 @@ class RemoteCommandButton(ButtonEntity):
 
     @property
     def name(self) -> str:
-        return self._cmd[CONF_CMD_NAME]
+        return f"{self._vr[CONF_VR_NAME]} {self._cmd[CONF_CMD_NAME]}"
 
     @property
     def device_info(self) -> DeviceInfo:
@@ -96,8 +97,36 @@ async def async_setup_entry(
 ) -> None:
     """Set up button entities from config entry data."""
     entities: list[RemoteCommandButton] = []
+    expected_names_by_unique_id: dict[str, str] = {}
+    legacy_names_by_unique_id: dict[str, str] = {}
     for virtual_remote in entry.options.get(CONF_VIRTUAL_REMOTES, []):
         for command in virtual_remote.get(CONF_VR_COMMANDS, []):
-            entities.append(RemoteCommandButton(entry, virtual_remote, command))
+            button = RemoteCommandButton(entry, virtual_remote, command)
+            entities.append(button)
+            expected_names_by_unique_id[button.unique_id] = button.name
+            legacy_names_by_unique_id[button.unique_id] = command[CONF_CMD_NAME]
+
+    entity_registry = er.async_get(hass)
+    for unique_id, expected_name in expected_names_by_unique_id.items():
+        entity_id = entity_registry.async_get_entity_id("button", DOMAIN, unique_id)
+        if entity_id is None:
+            continue
+
+        registry_entry = entity_registry.async_get(entity_id)
+        if registry_entry is None:
+            continue
+
+        legacy_name = legacy_names_by_unique_id[unique_id]
+        update_data: dict[str, str] = {}
+
+        if registry_entry.original_name == legacy_name:
+            update_data["original_name"] = expected_name
+
+        # If an old explicit name was set to the unprefixed label, migrate it too.
+        if registry_entry.name == legacy_name:
+            update_data["name"] = expected_name
+
+        if update_data:
+            entity_registry.async_update_entity(entity_id, **update_data)
 
     async_add_entities(entities)

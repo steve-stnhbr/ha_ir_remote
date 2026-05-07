@@ -582,7 +582,7 @@ class RemoteManagerOptionsFlow(_LearnCommandMixin, config_entries.OptionsFlow):
     ) -> config_entries.FlowResult:
         """Show top-level options menu."""
         del user_input
-        menu_options = ["add_virtual_remote"]
+        menu_options = ["change_backing_remote", "add_virtual_remote"]
         if self._options[CONF_VIRTUAL_REMOTES]:
             menu_options.append("manage_virtual_remote")
 
@@ -590,6 +590,35 @@ class RemoteManagerOptionsFlow(_LearnCommandMixin, config_entries.OptionsFlow):
         self._selected_cmd_id = None
 
         return self.async_show_menu(step_id="init", menu_options=menu_options)
+
+    async def async_step_change_backing_remote(
+        self, user_input: dict[str, Any] | None = None
+    ) -> config_entries.FlowResult:
+        """Change the backing remote entity for this config entry."""
+        if user_input is not None:
+            updated_data = {
+                **self._config_entry.data,
+                CONF_BACKING_REMOTE: user_input[CONF_BACKING_REMOTE],
+            }
+            self.hass.config_entries.async_update_entry(
+                self._config_entry,
+                data=updated_data,
+            )
+            return self.async_create_entry(title="", data=self._options)
+
+        return self.async_show_form(
+            step_id="change_backing_remote",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_BACKING_REMOTE,
+                        default=self._config_entry.data.get(CONF_BACKING_REMOTE, ""),
+                    ): selector.EntitySelector(
+                        selector.EntitySelectorConfig(domain=REMOTE_DOMAIN)
+                    )
+                }
+            ),
+        )
 
     async def async_step_add_virtual_remote(
         self, user_input: dict[str, Any] | None = None
