@@ -45,7 +45,12 @@
   "options": {
     "step": {
       "init": {
-        "title": "Remote Manager Options"
+        "title": "Remote Manager Options",
+        "menu_options": {
+          "change_backing_remote": "Change backing IR remote",
+          "add_virtual_remote": "Add virtual remote",
+          "manage_virtual_remote": "Manage virtual remote"
+        }
       },
       "change_backing_remote": {
         "title": "Change Backing IR Remote",
@@ -66,7 +71,12 @@
         }
       },
       "manage_virtual_remote": {
-        "title": "Manage Virtual Remote"
+        "title": "Manage Virtual Remote",
+        "menu_options": {
+          "add_command": "Add button",
+          "manage_command": "Manage button",
+          "delete_virtual_remote": "Delete virtual remote"
+        }
       },
       "add_command": {
         "title": "Add Button",
@@ -101,7 +111,13 @@
         }
       },
       "manage_command": {
-        "title": "Manage Button"
+        "title": "Manage Button",
+        "menu_options": {
+          "relearn_command": "Re-learn button",
+          "rename_command": "Rename button",
+          "edit_command_params": "Edit button parameters",
+          "delete_command": "Delete button"
+        }
       },
       "rename_command": {
         "title": "Rename Button",
@@ -128,18 +144,6 @@
           "confirm": "Confirm virtual remote deletion"
         }
       }
-    },
-    "menu_options": {
-      "change_backing_remote": "Change backing IR remote",
-      "add_virtual_remote": "Add virtual remote",
-      "manage_virtual_remote": "Manage virtual remote",
-      "add_command": "Add button",
-      "manage_command": "Manage button",
-      "delete_virtual_remote": "Delete virtual remote",
-      "relearn_command": "Re-learn button",
-      "rename_command": "Rename button",
-      "edit_command_params": "Edit button parameters",
-      "delete_command": "Delete button"
     }
   }
 }
